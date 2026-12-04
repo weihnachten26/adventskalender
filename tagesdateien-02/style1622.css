@@ -1,0 +1,436 @@
+/* ==========================================================
+   Adventskalender – gemeinsames Stylesheet für 16.html und 22.html
+   Stil: traditionell (Rot, Gold, Creme), aber modern und aufgeräumt.
+   Nur HTML + CSS, kein JavaScript.
+   Schriftgrößen werden (Vorgabe der Lehrerin) in Prozent angegeben.
+   ========================================================== */
+
+:root {
+  /* Weinrot (Bordeaux) für den Seitenhintergrund */
+  --hintergrund-oben:   #741530;
+  --hintergrund:        #500a1b;
+  --hintergrund-dunkel: #280409;
+  --hintergrund-glanz:  rgba(190, 62, 88, 0.38);
+  --papier:       #fffaf0;
+  --text:         #14382c;   /* dunkles Tannengrün */
+  --text-leise:   #3f5f51;   /* gedämpftes Grün für Nebentexte */
+  --gruen-mittel: #1f5a45;   /* helleres Grün für Zwischenüberschriften */
+  --rot:          #8c1a30;   /* Weinrot für Akzente */
+  --rot-dunkel:   #5e0f1f;
+  --gold:         #c9a227;
+  --gold-hell:    #ecd9a0;
+  --richtig:      #2f7d46;
+  --radius:       16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 105%;
+  line-height: 1.6;
+  color: var(--text);
+  background-color: var(--hintergrund);
+  background-image:
+    radial-gradient(ellipse at 50% 0%, var(--hintergrund-glanz) 0%, transparent 60%),
+    linear-gradient(165deg, var(--hintergrund-oben) 0%, var(--hintergrund) 50%, var(--hintergrund-dunkel) 100%);
+  background-attachment: fixed;
+}
+
+h1, h2, h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.25;
+}
+
+/* ==========================================================
+   Schneeflocken (reines CSS, liegt hinter dem Inhalt)
+   ========================================================== */
+
+.schnee {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.flocke {
+  position: absolute;
+  top: -20px;
+  width: var(--groesse);
+  height: var(--groesse);
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.8;
+  animation: fallen var(--dauer) linear var(--verzoegerung) infinite;
+}
+
+@keyframes fallen {
+  0%   { transform: translate(0, -5vh); }
+  25%  { transform: translate(18px, 28vh); }
+  50%  { transform: translate(-14px, 55vh); }
+  75%  { transform: translate(16px, 82vh); }
+  100% { transform: translate(0, 108vh); }
+}
+
+/* Position, Größe, Tempo und Startzeit – bewusst unregelmäßig */
+.flocke:nth-child(1)  { left:  3%; --groesse: 6px;  --dauer: 14s; --verzoegerung:  -2s; }
+.flocke:nth-child(2)  { left:  9%; --groesse: 4px;  --dauer: 18s; --verzoegerung:  -9s; }
+.flocke:nth-child(3)  { left: 15%; --groesse: 8px;  --dauer: 12s; --verzoegerung:  -5s; }
+.flocke:nth-child(4)  { left: 21%; --groesse: 5px;  --dauer: 16s; --verzoegerung: -13s; }
+.flocke:nth-child(5)  { left: 27%; --groesse: 7px;  --dauer: 13s; --verzoegerung:  -1s; }
+.flocke:nth-child(6)  { left: 33%; --groesse: 4px;  --dauer: 20s; --verzoegerung:  -7s; }
+.flocke:nth-child(7)  { left: 39%; --groesse: 9px;  --dauer: 11s; --verzoegerung: -10s; }
+.flocke:nth-child(8)  { left: 45%; --groesse: 5px;  --dauer: 17s; --verzoegerung:  -4s; }
+.flocke:nth-child(9)  { left: 51%; --groesse: 6px;  --dauer: 15s; --verzoegerung: -12s; }
+.flocke:nth-child(10) { left: 57%; --groesse: 4px;  --dauer: 19s; --verzoegerung:  -6s; }
+.flocke:nth-child(11) { left: 63%; --groesse: 8px;  --dauer: 12s; --verzoegerung: -15s; }
+.flocke:nth-child(12) { left: 69%; --groesse: 5px;  --dauer: 16s; --verzoegerung:  -3s; }
+.flocke:nth-child(13) { left: 75%; --groesse: 7px;  --dauer: 14s; --verzoegerung:  -8s; }
+.flocke:nth-child(14) { left: 81%; --groesse: 4px;  --dauer: 21s; --verzoegerung: -11s; }
+.flocke:nth-child(15) { left: 87%; --groesse: 6px;  --dauer: 13s; --verzoegerung:  -0s; }
+.flocke:nth-child(16) { left: 93%; --groesse: 9px;  --dauer: 11s; --verzoegerung: -14s; }
+.flocke:nth-child(17) { left: 97%; --groesse: 5px;  --dauer: 17s; --verzoegerung:  -5s; }
+.flocke:nth-child(18) { left:  6%; --groesse: 7px;  --dauer: 15s; --verzoegerung: -16s; }
+.flocke:nth-child(19) { left: 18%; --groesse: 4px;  --dauer: 22s; --verzoegerung:  -8s; }
+.flocke:nth-child(20) { left: 36%; --groesse: 6px;  --dauer: 13s; --verzoegerung: -18s; }
+.flocke:nth-child(21) { left: 48%; --groesse: 8px;  --dauer: 12s; --verzoegerung:  -9s; }
+.flocke:nth-child(22) { left: 66%; --groesse: 5px;  --dauer: 18s; --verzoegerung: -17s; }
+.flocke:nth-child(23) { left: 78%; --groesse: 7px;  --dauer: 14s; --verzoegerung: -12s; }
+.flocke:nth-child(24) { left: 90%; --groesse: 4px;  --dauer: 20s; --verzoegerung:  -2s; }
+
+/* Wer Animationen reduziert hat, sieht stehende Flocken */
+@media (prefers-reduced-motion: reduce) {
+  .flocke {
+    animation: none;
+    top: calc(var(--groesse) * 12);
+  }
+}
+
+/* ==========================================================
+   Seitenkarte
+   ========================================================== */
+
+.seite {
+  position: relative;
+  z-index: 1;
+  max-width: 820px;
+  margin: 2rem auto;
+  background-color: var(--papier);
+  border: 3px solid var(--gold);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+@media (max-width: 860px) {
+  .seite {
+    margin: 1rem;
+  }
+}
+
+/* ---------- Kopfbereich ---------- */
+
+.kopf {
+  padding: 2.5rem 1.5rem 1.5rem;
+  text-align: center;
+  background: linear-gradient(180deg, var(--gold-hell) 0%, var(--papier) 100%);
+}
+
+.zahl {
+  display: inline-grid;
+  place-items: center;
+  width: 5rem;
+  height: 5rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 210%;
+  font-weight: bold;
+  color: #fff;
+  background-color: var(--rot);
+  border: 4px solid var(--gold);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px var(--papier), 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.kopf h1 {
+  margin: 1.25rem 0 0.25rem;
+  font-size: 160%;
+  color: var(--text);
+}
+
+@media (min-width: 640px) {
+  .kopf h1 {
+    font-size: 245%;
+  }
+}
+
+.untertitel {
+  margin: 0;
+  font-style: italic;
+  color: var(--text-leise);
+}
+
+/* Zierlinie unter dem Untertitel */
+.untertitel::after {
+  content: "✦";
+  display: block;
+  margin-top: 0.75rem;
+  color: var(--gold);
+  letter-spacing: 0.5em;
+}
+
+/* ---------- Inhalt ---------- */
+
+.inhalt {
+  padding: 1rem 1.5rem 2rem;
+}
+
+@media (min-width: 640px) {
+  .inhalt {
+    padding: 1rem 2.5rem 2rem;
+  }
+}
+
+.inhalt h2 {
+  margin-top: 0;
+  color: var(--text);
+}
+
+/* ==========================================================
+   Quiz (16.html) – reines CSS mit Radio-Buttons
+   ========================================================== */
+
+.quiz-frage {
+  position: relative;
+  margin: 0 0 1.75rem;
+  padding: 1.25rem 1.5rem 1.5rem;
+  background-color: #fff;
+  border: 2px solid var(--gold-hell);
+  border-radius: 12px;
+}
+
+.quiz-frage legend {
+  padding: 0 0.6rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 120%;
+  font-weight: bold;
+  color: var(--text);
+}
+
+.raetsel-text {
+  margin: 0 0 1rem;
+  font-size: 105%;
+}
+
+/* Radio-Button unsichtbar, aber per Tastatur bedienbar */
+.antwort {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.option {
+  display: block;
+  margin: 0.5rem 0;
+  padding: 0.7rem 1rem;
+  background-color: var(--papier);
+  border: 2px solid #e3d8bd;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.25s, border-color 0.25s;
+}
+
+.option:hover {
+  border-color: var(--gold);
+}
+
+.antwort:focus-visible + .option {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.antwort.ja:checked + .option {
+  color: #1d5a30;
+  background-color: #e5f4e8;
+  border-color: var(--richtig);
+}
+
+.antwort.nein:checked + .option {
+  color: var(--rot-dunkel);
+  background-color: #fbe7e4;
+  border-color: var(--rot);
+}
+
+/* Rückmeldung erscheint erst nach der Auswahl */
+.rueckmeldung {
+  display: none;
+  margin: 0.9rem 0 0;
+  font-weight: bold;
+}
+
+.antwort.ja:checked ~ .fb-ja {
+  display: block;
+  color: var(--richtig);
+}
+
+.antwort.nein:checked ~ .fb-nein {
+  display: block;
+  color: var(--rot);
+}
+
+/* ==========================================================
+   Rezept (22.html)
+   ========================================================== */
+
+.rezept-info {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1rem;
+  margin: 0 0 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.rezept-info li {
+  padding: 0.35rem 1rem;
+  font-size: 90%;
+  color: var(--text);
+  background-color: var(--gold-hell);
+  border-radius: 999px;
+}
+
+.rezept {
+  display: grid;
+  gap: 2rem;
+}
+
+@media (min-width: 640px) {
+  .rezept {
+    grid-template-columns: 1fr 1.5fr;
+  }
+}
+
+.zutaten {
+  align-self: start;
+  padding: 1.25rem 1.5rem;
+  background-color: #fff;
+  border: 2px solid var(--gold-hell);
+  border-radius: 12px;
+}
+
+.zutaten ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.zutaten li {
+  margin-bottom: 0.35rem;
+}
+
+.zutaten h2 {
+  margin-bottom: 0.5rem;
+}
+
+.zutaten h3 {
+  margin: 1rem 0 0.35rem;
+  font-size: 105%;
+  color: var(--gruen-mittel);
+}
+
+.allergene {
+  margin: 1.25rem 0 0;
+  padding-top: 0.75rem;
+  font-size: 85%;
+  border-top: 1px dashed var(--gold);
+}
+
+.zubereitung ol {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+/* Rezeptbild (sobald vorhanden) */
+.rezept-bild {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin: 0 0 1.5rem;
+  border: 3px solid var(--gold-hell);
+  border-radius: 12px;
+}
+
+/* Tipps unter dem Rezept */
+.tipps {
+  margin-top: 2.5rem;
+  padding: 1.25rem 1.5rem;
+  background-color: var(--gold-hell);
+  border-radius: 12px;
+}
+
+.tipps ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.tipps li {
+  margin-bottom: 0.6rem;
+}
+
+.quelle {
+  margin: 2rem 0 0;
+  font-size: 80%;
+  text-align: center;
+  color: var(--text-leise);
+}
+
+.quelle a {
+  color: var(--text);
+}
+
+.zubereitung li {
+  margin-bottom: 0.75rem;
+  padding-left: 0.25rem;
+}
+
+.zubereitung li::marker {
+  font-weight: bold;
+  color: var(--gruen-mittel);
+}
+
+/* ==========================================================
+   Fußbereich
+   ========================================================== */
+
+.fuss {
+  padding: 0 1.5rem 2.5rem;
+  text-align: center;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.8rem 2.2rem;
+  color: #fff;
+  background-color: var(--rot);
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.4s, transform 0.2s;
+}
+
+.button:hover,
+.button:focus-visible {
+  background-color: var(--rot-dunkel);
+  transform: translateY(-2px);
+}

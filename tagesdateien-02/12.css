@@ -1,0 +1,172 @@
+/* Allgemeines Design */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg, #173b32, #285747);
+    min-height: 100vh;
+    padding: 30px 15px;
+    color: #493426;
+}
+
+/* Hauptkarte */
+.container {
+    max-width: 650px;
+    margin: auto;
+    background: #fffaf0;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.3);
+    border: 5px solid #c5a45b;
+}
+
+/* Dekoration */
+.snow {
+    color: #b69a57;
+    font-size: 30px;
+    margin-bottom: 15px;
+    letter-spacing: 12px;
+}
+
+.door-number {
+    width: 85px;
+    height: 85px;
+    line-height: 85px;
+    margin: auto;
+    background: #a52e32;
+    color: white;
+    border: 3px solid #d6b66e;
+    border-radius: 50%;
+    font-size: 38px;
+    font-weight: bold;
+    box-shadow: 0 4px 10px #999;
+}
+
+h1 {
+    color: #9c292d;
+    font-size: 30px;
+    margin-top: 25px;
+}
+
+.subtitle {
+    color: #927b59;
+    font-style: italic;
+    margin-top: 8px;
+}
+
+.decoration {
+    font-size: 27px;
+    margin: 20px;
+}
+
+h2 {
+    color: #9c292d;
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.intro {
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.cookie {
+    margin: 20px auto;
+    width: 220px;
+    height: 180px;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.cookie img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+}
+
+/* Rezeptinformationen */
+.recipe-info {
+    display: flex;
+    justify-content: space-around;
+    gap: 10px;
+    background: #f0e5d1;
+    border-radius: 12px;
+    padding: 18px 10px;
+    margin: 25px 0;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* Rezept */
+.recipe {
+    text-align: left;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #e6d6b8;
+}
+
+h3 {
+    color: #a52e32;
+    font-size: 22px;
+    margin: 15px 0;
+}
+
+ul, ol {
+    padding-left: 25px;
+    line-height: 1.9;
+}
+
+li {
+    padding-left: 5px;
+    margin-bottom: 5px;
+}
+
+li::marker {
+    color: #a52e32;
+}
+
+/* Weihnachtstipp */
+.tip {
+    background: #f4e8cc;
+    border-left: 5px solid #c5a45b;
+    padding: 18px;
+    margin-top: 25px;
+    border-radius: 8px;
+    text-align: left;
+    line-height: 1.6;
+}
+
+footer {
+    color: #9c292d;
+    margin-top: 30px;
+    font-weight: bold;
+    line-height: 1.6;
+}
+
+/* Mobile Darstellung */
+@media (max-width: 500px) {
+    .container {
+        padding: 25px 18px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    h2 {
+        font-size: 30px;
+    }
+
+    .recipe-info {
+        flex-direction: column;
+    }
+}

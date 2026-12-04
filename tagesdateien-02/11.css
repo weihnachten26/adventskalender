@@ -1,0 +1,1128 @@
+/* =========================================
+   CHRISTMAS AROUND THE WORLD
+   Gemeinsames Design für alle Seiten
+   ========================================= */
+
+   :root {
+    --green: #345b46;
+    --dark-green: #243d32;
+    --light-green: #e5eadf;
+    --cream: #f5f0e5;
+    --white: #fffaf1;
+    --gold: #c5a064;
+    --red: #934b4b;
+    --dark: #303a32;
+    --shadow: 0 12px 35px rgba(36, 61, 50, 0.12);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: var(--dark);
+    background: var(--cream);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* =========================================
+   STARTSEITE – TÜREN UND REISEZIELE
+   ========================================= */
+
+body:not(.trip-page) {
+    background:
+        radial-gradient(circle at top left, #e5eadf, transparent 35%),
+        var(--cream);
+}
+
+/* Großer Begrüßungsbereich */
+
+.hero {
+    position: relative;
+    padding: 65px 20px 55px;
+    text-align: center;
+    color: white;
+    background:
+        linear-gradient(135deg, #243d32, #456c52);
+    overflow: hidden;
+}
+
+.hero::before,
+.hero::after {
+    content: "✦";
+    position: absolute;
+    color: var(--gold);
+    font-size: 35px;
+    opacity: 0.65;
+}
+
+.hero::before {
+    top: 35px;
+    left: 10%;
+}
+
+.hero::after {
+    right: 10%;
+    bottom: 35px;
+}
+
+.eyebrow {
+    color: #e6c98f;
+    font-size: 0.78rem;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.hero h1 {
+    max-width: 850px;
+    margin: 20px auto;
+    font-family: Georgia, serif;
+    font-size: clamp(2.3rem, 5vw, 4.5rem);
+    line-height: 1.1;
+}
+
+.subtitle {
+    color: #f1e8d6;
+    font-size: 1.1rem;
+}
+
+.door-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 85px;
+    height: 85px;
+    margin: 30px auto 18px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    background: rgba(255, 250, 241, 0.1);
+    color: #f1d69e;
+    font-family: Georgia, serif;
+    font-size: 2.5rem;
+}
+
+.hero > p:last-child {
+    color: #f1e8d6;
+}
+
+/* Einleitung */
+
+main {
+    width: min(1150px, 90%);
+    margin: 0 auto;
+}
+
+.intro {
+    max-width: 750px;
+    margin: 55px auto 35px;
+    text-align: center;
+}
+
+.intro h2 {
+    color: var(--green);
+    font-family: Georgia, serif;
+    font-size: 2rem;
+}
+
+.intro p {
+    color: #626b62;
+    line-height: 1.7;
+    font-size: 1.05rem;
+}
+
+/* Reiseziel-Karten */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    margin: 35px 0 45px;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 18px;
+    background: var(--white);
+    color: var(--dark);
+    box-shadow: var(--shadow);
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px rgba(36, 61, 50, 0.2);
+}
+
+.card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    transition: transform 0.4s;
+}
+
+.card:hover img {
+    transform: scale(1.035);
+}
+
+.card-content {
+    padding: 23px;
+}
+
+.country {
+    color: var(--red);
+    font-size: 0.75rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.card h3 {
+    margin: 12px 0 8px;
+    color: var(--green);
+    font-family: Georgia, serif;
+    font-size: 1.65rem;
+}
+
+.card p {
+    color: #687067;
+    line-height: 1.5;
+}
+
+.discover {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--red);
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.source-link {
+    margin: 35px 0;
+    text-align: center;
+}
+
+.source-link a {
+    display: inline-block;
+    padding: 12px 22px;
+    border: 1px solid var(--gold);
+    border-radius: 25px;
+    color: var(--green);
+    background: var(--white);
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.source-link a:hover {
+    background: var(--green);
+    color: white;
+}
+
+/* Startseiten-Fußzeile */
+
+body:not(.trip-page) > footer {
+    margin-top: 55px;
+    padding: 28px 15px;
+    background: var(--dark-green);
+    color: #f1d69e;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+
+/* =========================================
+   GEMEINSAME GESTALTUNG DER REISEZIELE
+   ========================================= */
+
+.trip-page {
+    min-height: 100vh;
+    padding: 24px 5%;
+    background:
+        radial-gradient(circle at top right, #e5d8c5, transparent 35%),
+        var(--cream);
+}
+
+.trip-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    max-width: 1200px;
+    margin: 0 auto 25px;
+    color: var(--green);
+    font-size: 0.8rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.home-link {
+    color: var(--green);
+    font-weight: bold;
+    letter-spacing: 0;
+}
+
+.home-link:hover {
+    color: var(--red);
+}
+
+.trip-number {
+    color: var(--red);
+    white-space: nowrap;
+}
+
+.trip-footer {
+    max-width: 1200px;
+    margin: 25px auto 0;
+    padding: 12px;
+    color: var(--green);
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+.back-button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 13px 21px;
+    border-radius: 30px;
+    background: var(--green);
+    color: white;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.back-button:hover {
+    transform: translateY(-2px);
+    background: var(--red);
+}
+
+
+/* =========================================
+   FINNLAND – WINTERLICH UND RUHIG
+   ========================================= */
+
+.trip-layout {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 26px;
+    align-items: stretch;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.trip-photo {
+    position: relative;
+    min-height: 540px;
+    overflow: hidden;
+    border-radius: 22px;
+    background: #cbd8d6;
+}
+
+.trip-photo img {
+    width: 100%;
+    height: 100%;
+    min-height: 540px;
+    object-fit: cover;
+}
+
+.photo-caption {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: 35px 28px;
+    color: white;
+    background: linear-gradient(transparent, rgba(15, 30, 30, 0.85));
+}
+
+.photo-caption span {
+    color: #f1d69e;
+    font-size: 0.8rem;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.photo-caption h1 {
+    margin: 10px 0;
+    font-family: Georgia, serif;
+    font-size: 3rem;
+}
+
+.photo-caption p {
+    margin-bottom: 0;
+    font-size: 1.05rem;
+}
+
+.trip-info {
+    padding: 32px;
+    border-radius: 22px;
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.small-heading {
+    color: var(--red);
+    font-size: 0.75rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.trip-info h2 {
+    color: var(--green);
+    font-family: Georgia, serif;
+    font-size: 1.8rem;
+    line-height: 1.25;
+}
+
+.trip-info h3 {
+    color: var(--red);
+}
+
+.trip-info p,
+.trip-info li {
+    line-height: 1.6;
+}
+
+.trip-info ul {
+    padding-left: 20px;
+}
+
+.trip-info li {
+    margin: 9px 0;
+}
+
+.trip-divider {
+    height: 1px;
+    margin: 22px 0;
+    background: #ded6c7;
+}
+
+.fun-fact,
+.travel-tip {
+    margin-top: 20px;
+    padding: 16px;
+    border-left: 4px solid var(--gold);
+    border-radius: 10px;
+    background: #f0eadc;
+}
+
+.fun-fact p,
+.travel-tip p {
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   FRANKREICH – ELEGANTE POSTKARTE
+   ========================================= */
+
+.france-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 26px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.france-postcard {
+    position: relative;
+    min-height: 570px;
+    overflow: hidden;
+    border: 8px solid var(--white);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+}
+
+.france-postcard img {
+    width: 100%;
+    height: 100%;
+    min-height: 570px;
+    object-fit: cover;
+}
+
+.france-caption {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: 30px;
+    color: white;
+    background: linear-gradient(transparent, rgba(20, 25, 30, 0.9));
+}
+
+.france-caption span {
+    color: #f1d69e;
+    font-family: Georgia, serif;
+    font-style: italic;
+}
+
+.france-caption h1 {
+    margin: 10px 0;
+    font-family: Georgia, serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+}
+
+.france-caption p {
+    margin-bottom: 0;
+}
+
+.france-info {
+    border-top: 5px solid var(--red);
+}
+
+.france-info h2 {
+    color: var(--red);
+}
+
+.info-highlight {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-top: 22px;
+}
+
+.info-icon {
+    font-size: 1.8rem;
+}
+
+.info-highlight h3 {
+    margin: 0 0 7px;
+    color: var(--red);
+}
+
+.info-highlight p {
+    margin: 0;
+}
+
+
+/* =========================================
+   NEW YORK – MODERN UND LEUCHTEND
+   ========================================= */
+
+.ny-layout {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.ny-hero {
+    position: relative;
+    height: 330px;
+    overflow: hidden;
+    border-radius: 22px;
+    background: var(--dark-green);
+}
+
+.ny-hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ny-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 35px;
+    color: white;
+    background: linear-gradient(90deg, rgba(15, 25, 35, 0.9), transparent);
+}
+
+.ny-overlay p {
+    color: #f1d69e;
+    font-size: 0.75rem;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.ny-overlay h1 {
+    margin: 10px 0;
+    font-size: clamp(2.2rem, 5vw, 4rem);
+}
+
+.ny-content {
+    margin-top: 23px;
+    padding: 28px;
+    border-radius: 22px;
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.ny-intro {
+    max-width: 800px;
+}
+
+.ny-intro h2 {
+    color: var(--green);
+    font-family: Georgia, serif;
+}
+
+.ny-intro p {
+    line-height: 1.6;
+}
+
+.ny-facts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+    margin-top: 25px;
+}
+
+.ny-fact {
+    padding: 20px;
+    border-bottom: 4px solid var(--gold);
+    border-radius: 15px;
+    background: #eee8dc;
+}
+
+.ny-fact span {
+    font-size: 1.9rem;
+}
+
+.ny-fact h3 {
+    color: var(--red);
+}
+
+.ny-fact p {
+    margin-bottom: 0;
+    line-height: 1.5;
+}
+
+.ny-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+
+/* =========================================
+   DRESDEN – TRADITIONELL UND GEMÜTLICH
+   ========================================= */
+
+.dresden-layout {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.dresden-heading {
+    margin-bottom: 23px;
+    padding: 25px 30px;
+    border-radius: 18px;
+    background: var(--green);
+    color: white;
+}
+
+.dresden-heading .eyebrow {
+    color: #f1d69e;
+}
+
+.dresden-heading h1 {
+    margin: 10px 0;
+    font-family: Georgia, serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.dresden-heading p:last-child {
+    margin-bottom: 0;
+}
+
+.dresden-main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    align-items: stretch;
+}
+
+.dresden-image {
+    position: relative;
+    min-height: 480px;
+    overflow: hidden;
+    border-radius: 22px;
+}
+
+.dresden-image img {
+    width: 100%;
+    height: 100%;
+    min-height: 480px;
+    object-fit: cover;
+}
+
+.dresden-image-label {
+    position: absolute;
+    right: 15px;
+    bottom: 15px;
+    left: 15px;
+    padding: 14px;
+    border-radius: 10px;
+    background: rgba(36, 61, 50, 0.9);
+    color: white;
+    text-align: center;
+}
+
+.dresden-info {
+    padding: 28px;
+    border-radius: 22px;
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.dresden-info h2 {
+    margin-top: 0;
+    color: var(--green);
+    font-family: Georgia, serif;
+}
+
+.dresden-info p {
+    line-height: 1.6;
+}
+
+.dresden-detail {
+    display: flex;
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.dresden-detail span {
+    font-size: 1.8rem;
+}
+
+.dresden-detail h3 {
+    margin: 0 0 6px;
+    color: var(--red);
+}
+
+.dresden-detail p {
+    margin: 0;
+}
+
+.dresden-note {
+    margin-top: 22px;
+    padding: 15px;
+    border-radius: 10px;
+    background: #f0eadc;
+}
+
+
+/* =========================================
+   QUELLEN-SEITE
+   ========================================= */
+
+body:not(.trip-page) .source-link {
+    padding-bottom: 10px;
+}
+
+
+/* =========================================
+   TABLET UND HANDY
+   ========================================= */
+
+@media (max-width: 850px) {
+
+    .trip-layout,
+    .france-layout,
+    .dresden-main {
+        grid-template-columns: 1fr;
+    }
+
+    .trip-photo,
+    .trip-photo img {
+        min-height: 400px;
+    }
+
+    .france-postcard,
+    .france-postcard img {
+        min-height: 400px;
+    }
+
+    .dresden-image,
+    .dresden-image img {
+        min-height: 350px;
+    }
+
+    .ny-facts {
+        grid-template-columns: 1fr;
+    }
+
+    .cards {
+        gap: 18px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .hero {
+        padding: 45px 18px;
+    }
+
+    .hero h1 {
+        font-size: 2.4rem;
+    }
+
+    main {
+        width: 92%;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .card img {
+        height: 210px;
+    }
+
+    .trip-page {
+        padding: 16px;
+    }
+
+    .trip-header {
+        flex-wrap: wrap;
+        font-size: 0.7rem;
+    }
+
+    .trip-info,
+    .ny-content,
+    .dresden-info {
+        padding: 22px;
+    }
+
+    .photo-caption h1 {
+        font-size: 2.4rem;
+    }
+
+    .ny-hero {
+        height: 270px;
+    }
+
+    .ny-overlay {
+        padding: 22px;
+    }
+
+    .ny-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .dresden-heading {
+        padding: 22px;
+    }
+}
+/* =========================================
+   EXTRA WEIHNACHTSZAUBER – STARTSEITE
+   ========================================= */
+
+   .home-page {
+    background:
+        radial-gradient(ellipse at 50% 0%, #e4d9c3 0%, transparent 45%),
+        #f3eee2 !important;
+}
+
+/* Festlicher Titelbereich */
+
+.home-page .hero {
+    position: relative;
+    padding: 75px 20px 65px;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 100%, #496b50, transparent 65%),
+        linear-gradient(145deg, #1e382d, #345b46 65%, #263f32);
+    border-bottom: 4px solid #c5a064;
+}
+
+.home-page .hero::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(215, 183, 120, 0.35);
+    border-radius: 12px;
+    pointer-events: none;
+}
+
+.hero-decoration {
+    position: absolute;
+    color: #e5c98e;
+    opacity: 0.75;
+    font-size: 55px;
+    animation: gentle-glow 3s ease-in-out infinite alternate;
+}
+
+.hero-decoration-left {
+    top: 23%;
+    left: 9%;
+}
+
+.hero-decoration-right {
+    right: 9%;
+    bottom: 22%;
+}
+
+.hero-divider {
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+    margin: 24px 0;
+    color: #e5c98e;
+    font-size: 19px;
+}
+
+.home-page .hero h1 {
+    position: relative;
+    color: #fff8e9;
+    font-family: Georgia, serif;
+    font-weight: normal;
+    letter-spacing: 1px;
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+}
+
+.home-page .eyebrow {
+    color: #e5c98e;
+}
+
+.home-page .subtitle {
+    color: #f2e7d1;
+    letter-spacing: 0.5px;
+}
+
+.home-page .door-number {
+    width: 100px;
+    height: 100px;
+    border: 2px solid #d8b879;
+    background: linear-gradient(145deg, #a64e4e, #743b3d);
+    box-shadow:
+        0 0 0 7px rgba(197, 160, 100, 0.12),
+        0 10px 30px rgba(0, 0, 0, 0.25);
+    color: #fff3d5;
+    font-family: Georgia, serif;
+}
+
+.hero-bottom-text {
+    color: #f1dfbd;
+    letter-spacing: 1px;
+}
+
+.hero-sparkle {
+    margin-top: 28px;
+    color: #e5c98e;
+    letter-spacing: 5px;
+    font-size: 17px;
+}
+
+@keyframes gentle-glow {
+    from {
+        opacity: 0.45;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 0.9;
+        transform: scale(1.08);
+    }
+}
+
+/* Einleitung */
+
+.home-page .intro {
+    margin-top: 55px;
+    margin-bottom: 40px;
+}
+
+.intro-label {
+    color: #a16b50;
+    font-size: 0.72rem;
+    font-weight: bold;
+    letter-spacing: 2.5px;
+}
+
+.home-page .intro h2 {
+    color: #345b46;
+    font-family: Georgia, serif;
+    font-size: 2.25rem;
+}
+
+.home-page .intro p:not(.intro-label) {
+    color: #62675e;
+    line-height: 1.8;
+}
+
+.intro-decoration {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 22px;
+    color: #b58e4d;
+    font-size: 18px;
+}
+
+/* Reiseziel-Karten */
+
+.home-page .cards {
+    gap: 27px;
+}
+
+.home-page .card {
+    position: relative;
+    border: 1px solid #e6ddca;
+    border-radius: 17px;
+    background: #fffaf1;
+    box-shadow: 0 10px 28px rgba(43, 57, 42, 0.1);
+}
+
+.home-page .card:hover {
+    border-color: #c5a064;
+    box-shadow: 0 16px 35px rgba(43, 57, 42, 0.18);
+}
+
+.card-image {
+    position: relative;
+    overflow: hidden;
+}
+
+.home-page .card-image img {
+    height: 235px;
+    width: 100%;
+    object-fit: cover;
+}
+
+.card-number {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid #e1c68e;
+    border-radius: 50%;
+    background: rgba(37, 62, 49, 0.92);
+    color: #f5dfad;
+    font-family: Georgia, serif;
+    font-size: 0.9rem;
+}
+
+.home-page .card-content {
+    padding: 25px;
+}
+
+.home-page .card h3 {
+    font-family: Georgia, serif;
+    color: #345b46;
+    font-size: 1.8rem;
+}
+
+.home-page .country {
+    color: #9b5550;
+    letter-spacing: 2px;
+}
+
+.home-page .discover {
+    display: inline-block;
+    margin-top: 13px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #c5a064;
+    color: #934b4b;
+}
+
+/* Weihnachtlicher Abschluss */
+
+.closing-message {
+    margin: 60px auto 30px;
+    padding: 30px 15px;
+    border-top: 1px solid #d9c9a9;
+    border-bottom: 1px solid #d9c9a9;
+    text-align: center;
+}
+
+.closing-star {
+    color: #b58e4d;
+    font-size: 22px;
+}
+
+.closing-message p {
+    margin: 12px 0 5px;
+    color: #8b6548;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+.closing-message h2 {
+    margin: 8px 0;
+    color: #345b46;
+    font-family: Georgia, serif;
+    font-size: 1.8rem;
+}
+
+/* Quellen-Link und Fußzeile */
+
+.home-page .source-link a {
+    border-color: #c5a064;
+    background: #fffaf1;
+    color: #345b46;
+}
+
+.home-page .source-link a:hover {
+    background: #345b46;
+    color: white;
+}
+
+.home-page .home-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 50px;
+    padding: 30px 15px;
+    background: #243d32;
+    color: #f1d69e;
+    font-family: Georgia, serif;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+}
+
+.home-page .home-footer span {
+    color: #c5a064;
+}
+
+/* Handy */
+
+@media (max-width: 600px) {
+    .home-page .hero {
+        padding: 55px 18px 45px;
+    }
+
+    .hero-decoration {
+        font-size: 30px;
+    }
+
+    .hero-decoration-left {
+        left: 5%;
+    }
+
+    .hero-decoration-right {
+        right: 5%;
+    }
+
+    .home-page .intro h2 {
+        font-size: 1.8rem;
+    }
+
+    .home-page .card-image img {
+        height: 210px;
+    }
+
+    .closing-message h2 {
+        font-size: 1.5rem;
+    }
+}

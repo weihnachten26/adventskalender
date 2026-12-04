@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Türchen 16 – Weihnachtsquiz</title>
+  <meta name="description" content="Türchen 16 des Adventskalenders: drei Weihnachtsrätsel als kleines Quiz.">
+  <link rel="stylesheet" href="style1622.css">
+</head>
+<body>
+
+  <!-- Fallende Schneeflocken (reine Dekoration) -->
+  <div class="schnee" aria-hidden="true">
+    <span class="flocke"></span><span class="flocke"></span><span class="flocke"></span>
+    <span class="flocke"></span><span class="flocke"></span><span class="flocke"></span>
+    <span class="flocke"></span><span class="flocke"></span><span class="flocke"></span>
+    <span class="flocke"></span><span class="flocke"></span><span class="flocke"></span>
+    <span class="flocke"></span><span class="flocke"></span><span class="flocke"></span>
+    <span class="flocke"></span><span class="flocke"></span><span class="flocke"></span>
+    <span class="flocke"></span><span class="flocke"></span><span class="flocke"></span>
+    <span class="flocke"></span><span class="flocke"></span><span class="flocke"></span>
+  </div>
+
+  <div class="seite">
+
+    <header class="kopf">
+      <div class="zahl">16</div>
+      <h1>Das Weihnachtsquiz</h1>
+      <p class="untertitel">Drei Rätsel – wähle die richtige Antwort</p>
+    </header>
+
+    <main class="inhalt">
+
+      <!-- Rätsel 1 -->
+      <fieldset class="quiz-frage">
+        <legend>Rätsel 1</legend>
+        <p class="raetsel-text">
+          Ich habe Nadeln, kann aber nicht nähen. Im Dezember stehe ich im Wohnzimmer
+          und trage Kugeln, Lichter und manchmal eine Spitze. Wer bin ich?
+        </p>
+
+        <input class="antwort nein" type="radio" name="frage1" id="f1a">
+        <label class="option" for="f1a">Der Nussknacker</label>
+
+        <input class="antwort ja" type="radio" name="frage1" id="f1b">
+        <label class="option" for="f1b">Der Weihnachtsbaum</label>
+
+        <input class="antwort nein" type="radio" name="frage1" id="f1c">
+        <label class="option" for="f1c">Der Räuchermann</label>
+
+        <p class="rueckmeldung fb-ja">Richtig! Der Weihnachtsbaum trägt Nadeln, nicht Nähnadeln.</p>
+        <p class="rueckmeldung fb-nein">Leider falsch – versuch es noch einmal.</p>
+      </fieldset>
+
+      <!-- Rätsel 2 -->
+      <fieldset class="quiz-frage">
+        <legend>Rätsel 2</legend>
+        <p class="raetsel-text">
+          Ich komme leise vom Himmel, bin weiß und kalt. Keine zwei von mir sind gleich,
+          und in der Hand bin ich schnell verschwunden. Wer bin ich?
+        </p>
+
+        <input class="antwort nein" type="radio" name="frage2" id="f2a">
+        <label class="option" for="f2a">Der Regentropfen</label>
+
+        <input class="antwort nein" type="radio" name="frage2" id="f2b">
+        <label class="option" for="f2b">Der Eiszapfen</label>
+
+        <input class="antwort ja" type="radio" name="frage2" id="f2c">
+        <label class="option" for="f2c">Die Schneeflocke</label>
+
+        <p class="rueckmeldung fb-ja">Richtig! Jede Schneeflocke ist ein Unikat.</p>
+        <p class="rueckmeldung fb-nein">Leider falsch – versuch es noch einmal.</p>
+      </fieldset>
+
+      <!-- Rätsel 3 -->
+      <fieldset class="quiz-frage">
+        <legend>Rätsel 3</legend>
+        <p class="raetsel-text">
+          Je länger ich brenne, desto kürzer werde ich. Vier von mir stehen auf dem
+          Adventskranz, und jeden Sonntag leuchtet eine mehr. Wer bin ich?
+        </p>
+
+        <input class="antwort ja" type="radio" name="frage3" id="f3a">
+        <label class="option" for="f3a">Die Kerze</label>
+
+        <input class="antwort nein" type="radio" name="frage3" id="f3b">
+        <label class="option" for="f3b">Das Streichholz</label>
+
+        <input class="antwort nein" type="radio" name="frage3" id="f3c">
+        <label class="option" for="f3c">Der Lebkuchen</label>
+
+        <p class="rueckmeldung fb-ja">Richtig! Die Kerze schmilzt beim Brennen immer weiter herunter.</p>
+        <p class="rueckmeldung fb-nein">Leider falsch – versuch es noch einmal.</p>
+      </fieldset>
+
+    </main>
+
+    <footer class="fuss">
+      <a class="button" href="../index.html">Zurück zum Kalender</a>
+    </footer>
+
+  </div>
+
+</body>
+</html>

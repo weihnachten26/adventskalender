@@ -1,0 +1,274 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;800&display=swap');
+
+:root {
+  --gruen: #176b3a;
+  --dunkel: #103c28;
+  --rot: #b8323c;
+  --creme: #fff8e9;
+  --gold: #e6bd67;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--creme);
+  color: var(--dunkel);
+  font-family: 'DM Sans', Arial, sans-serif;
+}
+
+.kopf {
+  min-height: 76px;
+  padding: 16px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--dunkel);
+  color: white;
+  gap: 20px;
+}
+
+.logo {
+  color: var(--gold);
+  font-size: 23px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: var(--gold);
+}
+
+.hero {
+  min-height: 470px;
+  padding: 75px 10%;
+  background: linear-gradient(120deg, #123f2b, #1d7542);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+}
+
+.hero-inhalt {
+  max-width: 650px;
+}
+
+.klein {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 7vw, 72px);
+  line-height: 1.08;
+  margin-bottom: 22px;
+}
+
+.hero h1 span {
+  color: #e5c16e;
+}
+
+.hero p:not(.klein) {
+  max-width: 480px;
+  line-height: 1.8;
+  color: #e5eee7;
+  margin-bottom: 28px;
+}
+
+.grinch-symbol {
+  width: min(270px, 35vw);
+  flex-shrink: 0;
+  filter: drop-shadow(0 15px 20px #0005);
+}
+
+.grinch-symbol svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.knopf {
+  display: inline-block;
+  padding: 14px 25px;
+  border-radius: 30px;
+  background: var(--rot);
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+  transition: .2s;
+}
+
+.knopf:hover {
+  transform: translateY(-3px);
+  background: #d0444d;
+}
+
+.kalender-bereich {
+  padding: 85px 7%;
+  text-align: center;
+}
+
+.kalender-bereich h2,
+.inhalt h1 {
+  font-size: clamp(32px, 5vw, 48px);
+  margin-bottom: 12px;
+}
+
+.beschreibung {
+  color: #65756a;
+  margin-bottom: 38px;
+}
+
+.kalender {
+  max-width: 1000px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+}
+
+.tuerchen {
+  min-height: 125px;
+  border: 2px solid #e8d9b8;
+  border-radius: 17px;
+  background: white;
+  color: var(--dunkel);
+  cursor: pointer;
+  font-family: inherit;
+  box-shadow: 0 5px 15px #183e2410;
+  transition: .2s;
+}
+
+.tuerchen:hover {
+  transform: translateY(-6px) rotate(-1deg);
+  background: var(--gruen);
+  color: white;
+  border-color: var(--gruen);
+}
+
+.tuerchen .zahl {
+  display: block;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 38px;
+  font-weight: 800;
+}
+
+.tuerchen .deko {
+  display: block;
+  margin-top: 5px;
+  font-size: 20px;
+}
+
+.inhalt {
+  max-width: 850px;
+  min-height: 65vh;
+  margin: auto;
+  padding: 75px 25px;
+  text-align: center;
+}
+
+.inhalt h1 {
+  margin-bottom: 25px;
+}
+
+.inhalt p {
+  line-height: 1.8;
+  margin: 15px 0;
+}
+
+.inhalt-box {
+  margin: 35px auto;
+  padding: 30px;
+  max-width: 650px;
+  border-radius: 20px;
+  background: white;
+  box-shadow: 0 8px 25px #183e2410;
+}
+
+.inhalt-box h2 {
+  margin-bottom: 15px;
+  color: var(--gruen);
+}
+
+.rezept {
+  text-align: left;
+  white-space: pre-line;
+}
+
+.zurueck {
+  display: inline-block;
+  margin-top: 25px;
+  color: var(--rot);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+footer {
+  padding: 25px;
+  text-align: center;
+  background: var(--dunkel);
+  color: white;
+}
+
+@media (max-width: 700px) {
+  .kopf {
+    flex-direction: column;
+  }
+
+  nav {
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .hero {
+    text-align: center;
+    flex-direction: column;
+    padding: 60px 7%;
+  }
+
+  .grinch-symbol {
+    width: 160px;
+  }
+
+  .kalender {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .tuerchen {
+    min-height: 100px;
+  }
+}
+
+@media (max-width: 380px) {
+  .kalender {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

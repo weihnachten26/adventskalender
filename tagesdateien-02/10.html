@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Türchen – Weihnachtsüberraschung</title>
+<style>
+  :root { --wein:#7a1020; --gold:#e8b84a; --nacht:#2a0a10; --papier:#fff3df; }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; min-height:100vh; color:var(--papier);
+    font-family:Georgia,"Times New Roman",serif;
+    background:radial-gradient(ellipse at top,#5c1020 0%,var(--nacht) 70%) fixed;
+  }
+  header { text-align:center; padding:2.5rem 1rem 1rem; }
+  h1 { margin:0; font-size:clamp(2rem,7vw,3.6rem); font-style:italic; color:var(--gold); text-shadow:0 2px 12px #0008; }
+  header p { margin:.6rem auto 0; max-width:34rem; font-size:1.1rem; line-height:1.5; }
+  main { max-width:1000px; margin:0 auto; padding:1.5rem 1rem 3rem; display:grid; gap:1.5rem; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); }
+  figure { margin:0; background:var(--papier); color:var(--nacht); border:3px solid var(--gold); border-radius:14px; overflow:hidden; box-shadow:0 8px 24px #0008; }
+  figure button { all:unset; display:block; width:100%; cursor:pointer; }
+  figure button:focus-visible { outline:3px solid var(--wein); outline-offset:-6px; }
+  figure img { display:block; width:100%; height:600px; object-fit:cover; transition:transform .3s; }
+  figure button:hover img { transform:scale(1.04); }
+  figcaption { padding:.8rem 1rem 1rem; font-size:1rem; }
+  figcaption strong { display:block; font-size:1.2rem; color:var(--wein); }
+  footer { text-align:center; padding:0 1rem 2rem; font-size:.9rem; opacity:.85; }
+  #lightbox { position:fixed; inset:0; background:#000d; display:none; align-items:center; justify-content:center; padding:1rem; z-index:10; }
+  #lightbox.offen { display:flex; }
+  #lightbox img { max-width:100%; max-height:100%; border-radius:10px; }
+  #schnee { position:fixed; inset:0; pointer-events:none; z-index:5; }
+  @media (prefers-reduced-motion:reduce) { #schnee { display:none; } figure img { transition:none; } }
+</style>
+</head>
+<body>
+<canvas id="schnee" aria-hidden="true"></canvas>
+
+<header>
+  <h1>Frohe Weihnachtszeit!</h1>
+  <p>Hinter diesem Türchen wartet eine Weihnachtsüberraschung. Tippe auf das Türchen, um es zu öffnen.</p>
+</header>
+
+<main>
+  
+
+  <figure>
+    <button type="button" data-gross="Weihnachtsmarkt.jpg" data-alt="Striezelmarkt-Empfehlung">
+      <img src="10_Türchen.jpg" alt="Empfehlung: Wackerbader Stand auf dem Striezelmarkt mit leckerem Glühwein">
+    </button>
+ 
+  </figure>
+
+  
+</main>
+
+<footer>Quellen: Bilder KI-generiert (eigene Erstellung der Gruppe).</footer>
+
+<div id="lightbox" role="dialog" aria-label="Bildansicht"><img alt=""></div>
+
+<script>
+  // Lightbox
+  const box = document.getElementById('lightbox');
+  const boxImg = box.querySelector('img');
+  document.querySelectorAll('figure button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      boxImg.src = b.dataset.gross;
+      boxImg.alt = b.dataset.alt;
+      box.classList.add('offen');
+    });
+  });
+  box.addEventListener('click', function () { box.classList.remove('offen'); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') box.classList.remove('offen'); });
+
+  // Schneefall
+  const c = document.getElementById('schnee');
+  const ctx = c.getContext('2d');
+  let flocken = [];
+  function groesse() {
+    c.width = innerWidth; c.height = innerHeight;
+    flocken = Array.from({ length: 70 }, function () {
+      return { x: Math.random() * c.width, y: Math.random() * c.height, r: 1 + Math.random() * 3, v: 0.5 + Math.random() * 1.2, w: Math.random() * 6 };
+    });
+  }
+  function zeichnen() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    ctx.fillStyle = 'rgba(255,255,255,0.85)';
+    flocken.forEach(function (f) {
+      f.y += f.v; f.w += 0.02; f.x += Math.sin(f.w) * 0.5;
+      if (f.y > c.height) { f.y = -5; f.x = Math.random() * c.width; }
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill();
+    });
+    requestAnimationFrame(zeichnen);
+  }
+  addEventListener('resize', groesse);
+  groesse(); zeichnen();
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grinchmas – Adventskalender</title>
+  <link rel="stylesheet" href="13.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<header class="kopf">
+  <a class="logo" href="13.html">🎄 Grinchmas</a>
+  <nav>
+    <a href="13.html">Startseite</a>
+    <a href="weihnachten.html">Weihnachten</a>
+    <a href="ueber.html">Über uns</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-inhalt">
+      <p class="klein">HO HO ... OH NEIN!</p>
+      <h1>Grinch<br><span>Adventskalender</span></h1>
+      <p>24 Tage voller Weihnachtsüberraschungen – sogar der Grinch wird schwach.</p>
+      <a class="knopf" href="#kalender">Türchen entdecken</a>
+    </div>
+
+    <div class="grinch-symbol">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <path d="M35 90 Q5 45 45 35 Q70 10 95 40 Q130 5 165 40 Q200 55 170 100 Q190 150 140 175 Q80 200 40 155 Q10 125 35 90Z" fill="#8bcf45" stroke="#285b2b" stroke-width="5"/>
+        <ellipse cx="75" cy="90" rx="15" ry="20" fill="white"/>
+        <ellipse cx="130" cy="90" rx="15" ry="20" fill="white"/>
+        <circle cx="80" cy="92" r="6" fill="#183c28"/>
+        <circle cx="125" cy="92" r="6" fill="#183c28"/>
+        <path d="M75 135 Q105 160 145 130" fill="none" stroke="#285b2b" stroke-width="6" stroke-linecap="round"/>
+        <path d="M35 55 Q75 15 125 35 Q160 20 175 60" fill="none" stroke="#c83240" stroke-width="15"/>
+        <circle cx="175" cy="60" r="10" fill="white"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="kalender-bereich" id="kalender">
+    <p class="klein">COUNTDOWN BIS WEIHNACHTEN</p>
+    <h2>Öffne dein Türchen!</h2>
+    <p class="beschreibung">Klicke auf einen Tag und entdecke deine Überraschung.</p>
+    <div class="kalender" id="kalender-raster"></div>
+  </section>
+</main>
+
+<footer>
+  <p>💚 Grinchmas – Weihnachten mit einem Augenzwinkern</p>
+</footer>
+
+</body>
+</html>

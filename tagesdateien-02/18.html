@@ -2,6 +2,22 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
+
+  <script>
+    // HIER FÜR JEDE SEITE DEN RICHTIGEN TAG EINTRAGEN (1 bis 24):
+    const erlaubterTag = 18; 
+
+    const heute = new Date();
+    const istDezember = (heute.getMonth() === 11); // 11 steht in JS für Dezember
+    const aktuellerTag = heute.getDate();
+
+    // Wenn nicht Dezember ist ODER der Tag noch nicht erreicht wurde:
+    if (!istDezember || aktuellerTag < erlaubterTag) {
+      window.location.replace("../index.html"); // Sofort zurück zur Startseite leiten
+    }
+  </script>
+
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Türchen – Weihnachtsüberraschung</title>
 <style>

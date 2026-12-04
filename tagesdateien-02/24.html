@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>24. Kalendertürchen</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom,#021024,#04305c);
+    color:white;
+    text-align:center;
+    overflow:hidden;
+}
+
+.container{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+h1{
+    font-size:4rem;
+    margin-bottom:20px;
+    animation: glow 2s infinite alternate;
+}
+
+p{
+    font-size:1.4rem;
+    max-width:700px;
+    line-height:1.6;
+    margin-bottom:30px;
+}
+
+button{
+    background:#d62828;
+    color:white;
+    border:none;
+    padding:15px 35px;
+    font-size:1.2rem;
+    border-radius:50px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+    background:#f77f00;
+}
+
+#surprise{
+    display:none;
+    margin-top:30px;
+    font-size:1.6rem;
+    color:#ffd166;
+}
+
+@keyframes glow{
+    from{
+        text-shadow:0 0 10px #fff;
+    }
+    to{
+        text-shadow:
+            0 0 20px #fff,
+            0 0 40px gold;
+    }
+}
+
+.snow{
+    position:absolute;
+    top:-10px;
+    background:white;
+    border-radius:50%;
+    opacity:0.8;
+    animation: fall linear infinite;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh);
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🎄 Türchen 24 🎄</h1>
+
+    <p>
+        Endlich ist Heiligabend da! Danke, dass du den Adventskalender
+        begleitet hast. Möge dein Weihnachtsfest voller Freude,
+        Liebe und schöner Momente sein.
+    </p>
+
+    <button onclick="showSurprise()">
+        Geschenk öffnen 🎁
+    </button>
+
+    <div id="surprise">
+        ✨ Frohe Weihnachten! ✨<br><br>
+        Gesundheit, Glück und viele wunderbare Momente für das kommende Jahr.
+    </div>
+</div>
+
+<script>
+function showSurprise() {
+    document.getElementById('surprise').style.display = 'block';
+}
+
+for(let i=0;i<80;i++){
+    let snow=document.createElement('div');
+    snow.classList.add('snow');
+
+    let size=Math.random()*8+2;
+
+    snow.style.width=size+'px';
+    snow.style.height=size+'px';
+    snow.style.left=Math.random()*100+'vw';
+    snow.style.animationDuration=(Math.random()*5+5)+'s';
+    snow.style.animationDelay=Math.random()*5+'s';
+
+    document.body.appendChild(snow);
+}
+</script>
+
+</body>
+</html>

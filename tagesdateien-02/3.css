@@ -1,0 +1,584 @@
+
+
+html {
+padding: 0px;
+margin: 0px;
+height: 100%;
+}
+
+body {
+margin: 0px;
+padding: 0px;
+font-family: Verdana,Arial,sans-serif;
+color: #000000;
+background-color: #EFEFEF;
+height: 100%;
+background-image: url("weihnachts-hintergrund.png");
+background-size: cover;
+background-position: top;
+background-repeat: no-repeat;
+}
+
+#Advent1 {
+  margin: 0px auto 30px auto;
+  width: 100%;
+  max-width: 1000px;
+  height: auto;
+  padding: 0px;
+  background-color: #FFFFFF;
+}
+
+
+.Titeltext {
+    font-size: calc(0.9rem + 0.5vw);
+    color: #6F6F6F;
+    padding: 0px;
+    margin: 15px 0px;
+    text-align: center;
+    width: auto;
+}
+
+#Inhalt {
+    padding: 30px 30px 40px 30px;
+    margin: 0px;
+    width: auto;
+}
+
+.zentriert {
+  padding: 10px 10px;
+  text-align: center;
+  margin: auto;
+}
+
+.TextResponsive {
+  font-family: Verdana,sans-serif;
+  line-height: 130%;
+  color: #000000;
+  font-size: calc(0.8rem + 0.4vw);
+}
+
+pre {
+  font-family: Verdana,Arial,sans-serif;
+  color: #000000;
+  font-size: calc(0.8rem + 0.4vw);
+  line-height: 130%;
+}
+
+.Zahl {
+font-size: 30px;
+font-weight: bold;
+font-family: Verdana,sans-serif;
+color: #FFFFFF;
+background-color: #BFBFBF;
+border: 0px solid #008000;
+padding: 15px;
+width: 60px;
+margin: 20px auto 0px auto;
+text-align: center;
+}
+
+
+.button {
+  background-color: #6F6F6F;
+  border: none;
+  color: #FFFFFF;
+  padding: 12px 40px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 20px;
+  border-radius: 10px;
+}
+
+.button {
+  transition-duration: 0.6s;
+}
+
+.button:hover {
+  background-color: #0F0F0F;
+  color: #FFFFFF;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap');
+
+:root {
+    --red: #64131a;
+    --dark-red: #35080d;
+    --cream: #f5e6cc;
+    --gold: #d5ae6c;
+    --brown: #44251d;
+    --paper: #f8edda;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--brown);
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.navbar {
+    height: 58px;
+    background: linear-gradient(90deg, #3b080c, #641014);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 4%;
+    border: 1px solid #9b663c;
+    border-radius: 12px 12px 0 0;
+    position: relative;
+    z-index: 10;
+}
+
+.snow-logo {
+    color: #f6e5c3;
+    font-size: 38px;
+    text-decoration: none;
+}
+
+.navbar nav {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.navbar nav a {
+    color: #f7e9d5;
+    text-decoration: none;
+    font-size: 18px;
+    padding: 9px 17px;
+    border-radius: 30px;
+    transition: .3s;
+}
+
+.navbar nav a:hover,
+.navbar nav a.active {
+    background: #8d3035;
+    color: white;
+}
+
+.search-icon {
+    color: #f8e9d1;
+    font-family: Arial, sans-serif;
+    font-size: 30px;
+    margin-left: 25px;
+}
+
+
+
+/* Rezeptkarten */
+
+.recipes {
+    max-width: 1150px;
+    margin: 25px auto 65px;
+    padding: 0 25px;
+}
+
+.home-card {
+    display: grid;
+    grid-template-columns: 1fr 1.12fr;
+    min-height: 295px;
+    background:
+        linear-gradient(135deg, #fff4df, #ecd7b8);
+    margin: 25px 0;
+    border-radius: 17px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(55,20,13,.28);
+    border: 2px solid #d7b989;
+}
+
+.illustration {
+    min-height: 295px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at center, #fff8e7, #c5a07a);
+}
+
+.illustration svg {
+    width: 100%;
+    height: 100%;
+    max-height: 330px;
+}
+
+.dessert-art {
+    background:
+        radial-gradient(circle, #fff7e9, #c7a17d);
+}
+
+.card-content {
+    padding: 22px 30px;
+    align-self: center;
+}
+
+.category {
+    color: #8d532e;
+    letter-spacing: 2px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+}
+
+.card-content h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 43px;
+    font-weight: 400;
+    color: #5b1117;
+    margin: 4px 0 8px;
+}
+
+.card-description {
+    font-size: 17px;
+    line-height: 1.35;
+    margin: 8px 0 15px;
+}
+
+.card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+    margin: 16px 0;
+}
+
+.recipe-button {
+    display: inline-block;
+    text-decoration: none;
+    background: linear-gradient(90deg, #711820, #9a3439);
+    color: #fff4df;
+    padding: 10px 25px;
+    border-radius: 30px;
+    font-size: 15px;
+    transition: .3s;
+    box-shadow: 0 4px 9px rgba(75,20,20,.2);
+}
+
+.recipe-button:hover {
+    background: #401017;
+    transform: translateY(-2px);
+}
+
+/* =========================
+   REZEPT-UNTERSEITEN
+========================= */
+
+.recipe-detail {
+    max-width: 1100px;
+    margin: 30px auto 65px;
+    padding: 0 25px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 18px;
+    color: #6a2925;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.detail-banner {
+    padding: 55px 45px;
+    min-height: 280px;
+    color: #fff0d5;
+    border-radius: 14px;
+    background:
+        radial-gradient(circle at 85% 25%, rgba(240,190,115,.7), transparent 10%),
+        linear-gradient(110deg, #310b10, #862d32);
+}
+
+.detail-banner p {
+    letter-spacing: 3px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+}
+
+.detail-banner h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 65px;
+    font-weight: 400;
+    color: #ffe3ac;
+    margin: 15px 0;
+}
+
+.detail-banner span {
+    font-size: 17px;
+}
+
+.recipe-intro {
+    text-align: center;
+    max-width: 750px;
+    margin: 35px auto;
+}
+
+.recipe-intro h2 {
+    font-size: 34px;
+    color: #6d2026;
+}
+
+.recipe-intro p {
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.detail-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.ingredient-box,
+.instructions-box {
+    background: #fff8e9;
+    border: 1px solid #d6b783;
+    padding: 28px;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(60,25,15,.12);
+}
+
+.ingredient-box h2,
+.instructions-box h2 {
+    color: #6a1b22;
+    font-size: 30px;
+    margin-top: 0;
+}
+
+.ingredient-box h3 {
+    color: #9a6a35;
+    font-size: 22px;
+    margin-bottom: 5px;
+}
+
+.ingredient-box li,
+.instructions-box li {
+    font-size: 16px;
+    line-height: 1.6;
+    padding-left: 4px;
+}
+
+.recipe-tip {
+    background: #ead7b5;
+    border-left: 4px solid #bb8d4c;
+    padding: 18px 22px;
+    margin-top: 25px;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.next-button {
+    display: table;
+    margin: 30px auto;
+}
+
+/* =========================
+   GEDICHTSEITE
+========================= */
+
+.poem-page {
+    background:
+        radial-gradient(circle at 15% 15%, #9c5b43, transparent 35%),
+        linear-gradient(140deg, #200a0e, #681a21 55%, #240b10);
+    background-attachment: fixed;
+}
+
+.poem-heading {
+    text-align: center;
+    color: #fff0d7;
+    padding: 30px 15px 20px;
+}
+
+.poem-heading p {
+    color: #e9c78e;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.poem-heading h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(50px, 7vw, 78px);
+    line-height: .9;
+    font-weight: 400;
+    color: #ffe5b9;
+    margin: 12px 0;
+    text-shadow: 0 4px 15px #200609;
+}
+
+.poem-heading span {
+    color: #e6c48a;
+    font-size: 25px;
+}
+
+/* Pergament */
+
+.poem-container {
+    max-width: 1000px;
+    margin: 0 auto 60px;
+    padding: 0 20px;
+}
+
+.parchment {
+    position: relative;
+    padding: 40px clamp(20px, 7%, 75px);
+    background:
+        radial-gradient(ellipse at 15% 15%, rgba(255,255,255,.5), transparent 35%),
+        linear-gradient(135deg, #f8e9cd, #e8cda4);
+    border: 8px solid #d4b17d;
+    border-radius: 25px 12px 24px 13px;
+    box-shadow: 0 15px 35px rgba(0,0,0,.4);
+}
+
+.parchment::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(133,83,39,.35);
+    pointer-events: none;
+}
+
+.parchment h2 {
+    position: relative;
+    text-align: center;
+    color: #651b21;
+    font-size: clamp(27px, 4vw, 39px);
+    line-height: 1.05;
+    font-style: italic;
+    margin: 15px 0 30px;
+}
+
+.parchment-decoration {
+    text-align: center;
+    color: #a77b3c;
+    letter-spacing: 12px;
+    font-size: 21px;
+}
+
+.poem-stanza {
+    text-align: center;
+    margin: 22px 0;
+    position: relative;
+    z-index: 1;
+}
+
+.poem-stanza p {
+    font-size: clamp(15px, 1.8vw, 19px);
+    line-height: 1.4;
+    margin: 0;
+}
+
+.poem-stanza::after {
+    content: "─── ✧ ❄ ✧ ───";
+    display: block;
+    color: #a77b3c;
+    margin-top: 15px;
+    font-size: 13px;
+    letter-spacing: 3px;
+}
+
+/* Fußzeile */
+
+footer {
+    text-align: center;
+    padding: 30px 15px;
+    background: #35080d;
+    color: #e8d3ad;
+}
+
+footer p {
+    font-size: 23px;
+    margin: 5px;
+    letter-spacing: 2px;
+}
+
+footer span {
+    font-size: 12px;
+    color: #d8b67c;
+    letter-spacing: 1px;
+}
+
+/* =========================
+   HANDYANSICHT
+========================= */
+
+@media (max-width: 750px) {
+
+    .navbar {
+        height: auto;
+        min-height: 60px;
+        padding: 8px 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .snow-logo {
+        display: none;
+    }
+
+    .navbar nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 3px;
+    }
+
+    .navbar nav a {
+        font-size: 13px;
+        padding: 8px 10px;
+    }
+
+    .search-icon {
+        display: none;
+    }
+
+    .home-hero {
+        height: 240px;
+        padding: 35px 10px;
+    }
+
+    .home-card {
+        grid-template-columns: 1fr;
+    }
+
+    .illustration {
+        min-height: 240px;
+    }
+
+    .card-content {
+        padding: 22px;
+    }
+
+    .card-content h2 {
+        font-size: 38px;
+    }
+
+    .detail-columns {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-banner {
+        padding: 35px 22px;
+    }
+
+    .detail-banner h1 {
+        font-size: 48px;
+    }
+
+    .parchment {
+        padding: 30px 15px;
+    }
+
+    .poem-stanza p {
+        font-size: 15px;
+    }
+}

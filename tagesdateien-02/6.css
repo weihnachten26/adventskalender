@@ -1,0 +1,188 @@
+/* Grundgestaltung */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f7f3;
+    color: #263b32;
+    line-height: 1.6;
+}
+
+/* Kopfbereich */
+header {
+    background-color: #173d32;
+    color: white;
+    text-align: center;
+    padding: 18px;
+}
+
+header h1 {
+    margin: 5px;
+}
+
+nav {
+    margin-top: 12px;
+}
+
+nav a {
+    color: white;
+    margin: 0 12px;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: #d2c49b;
+}
+
+/* Großer Titelbereich */
+.start {
+    background-color: #315b4a;
+    color: white;
+    text-align: center;
+    padding: 55px 20px;
+    position: relative;
+}
+
+.start h2 {
+    color: white;
+    font-size: 32px;
+    margin: 10px;
+}
+
+.start p {
+    color: #e3ebe4;
+}
+
+.klein {
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.button {
+    display: inline-block;
+    background-color: #d2c49b;
+    color: #173d32;
+    padding: 9px 18px;
+    margin-top: 12px;
+    border-radius: 20px;
+    text-decoration: none;
+}
+
+.button:hover {
+    background-color: #e5d9b7;
+}
+
+.schneeflocke {
+    position: absolute;
+    right: 12%;
+    top: 25px;
+    color: #cbdccf;
+    font-size: 38px;
+}
+
+/* Inhaltsbereiche */
+main {
+    width: 80%;
+    max-width: 850px;
+    margin: 35px auto;
+}
+
+section {
+    background-color: white;
+    margin: 25px 0;
+    padding: 28px;
+    border-radius: 8px;
+    border-left: 5px solid #78977f;
+    position: relative;
+    box-shadow: 0 3px 12px #dfe7df;
+}
+
+section h2 {
+    color: #24523f;
+    margin-top: 5px;
+}
+
+.nummer {
+    color: #9aab9d;
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.info {
+    background-color: #edf3ed;
+    padding: 12px 18px;
+    margin-top: 20px;
+    border-radius: 5px;
+}
+
+.info p {
+    margin-bottom: 0;
+}
+
+/* Kleine Karten */
+.karten {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.karten article {
+    background-color: #f0f5f0;
+    padding: 16px;
+    flex: 1;
+    border-radius: 6px;
+}
+
+.karten h3 {
+    color: #24523f;
+    margin-top: 0;
+}
+
+.hinweis {
+    font-size: 12px;
+    font-style: italic;
+    color: #718077;
+    margin-top: 18px;
+}
+
+/* Abschluss */
+.schluss {
+    background-color: #173d32;
+    color: white;
+    padding: 14px;
+    margin-top: 20px;
+    text-align: center;
+    border-radius: 6px;
+}
+
+.schluss span {
+    color: #d2c49b;
+    font-size: 22px;
+}
+
+.schluss p {
+    margin: 5px;
+}
+
+footer {
+    background-color: #173d32;
+    color: #e3ebe4;
+    text-align: center;
+    padding: 12px;
+    font-size: 12px;
+}
+
+/* Einfache Anpassung für kleine Bildschirme */
+@media (max-width: 600px) {
+    main {
+        width: 90%;
+    }
+
+    .karten {
+        flex-direction: column;
+    }
+
+    .schneeflocke {
+        display: none;
+    }
+}

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Türchen 7 – Adventskalender FOS25b</title>
+<style>
+  :root { --nacht:#14213d; --nacht-hell:#22345f; --gold:#f2c14e; --text:#1d2433; --karte:#fffdf7; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; min-height:100%; }
+  body { font-family: Georgia, "Times New Roman", serif; color:var(--text);
+    background: linear-gradient(var(--nacht), var(--nacht-hell)); padding:56px 16px 48px; overflow-x:hidden; }
+  .schnee { position:fixed; inset:0; pointer-events:none; z-index:0; }
+  .flocke { position:absolute; top:-10px; color:#fff; opacity:.8; animation: fall linear infinite; }
+  @keyframes fall { to { transform: translateY(105vh) rotate(180deg); } }
+  @media (prefers-reduced-motion: reduce) { .flocke { animation:none; display:none; } }
+  main { position:relative; z-index:1; max-width:600px; margin:0 auto; background:var(--karte);
+    border:4px solid var(--gold); border-radius:18px; padding:28px; box-shadow:0 12px 40px rgba(0,0,0,.35); }
+  .zahl { width:72px; height:72px; border-radius:50%; background:var(--nacht); color:var(--gold);
+    display:grid; place-items:center; font-size:40px; font-weight:bold; margin:-66px auto 12px; border:4px solid var(--gold); }
+  h1 { text-align:center; font-size:1.6rem; margin:0 0 4px; color:var(--nacht); }
+  .unter { text-align:center; margin:0 0 20px; color:#5b6478; font-style:italic; }
+  h2 { font-size:1.15rem; color:var(--nacht); margin:22px 0 8px; }
+  ul, ol { margin:0; padding-left:22px; line-height:1.7; }
+  li { margin-bottom:4px; }
+  .quelle { border-top:1px solid #d9d4c3; margin-top:22px; padding-top:12px; font-size:.85rem; color:#5b6478; text-align:center; }
+</style>
+</head>
+<body>
+<div class="schnee" id="schnee" aria-hidden="true"></div>
+<main>
+  <div class="zahl">7</div>
+  <h1>Türchen Nr. 7</h1>
+  <p class="unter">Einfache Butterplätzchen zum Ausstechen</p>
+
+  <p>Ein Grundrezept für Mürbeteig – perfekt zum Ausstechen und Verzieren. Ergibt ca. 40 Plätzchen.</p>
+
+  <h2>Zutaten</h2>
+  <ul>
+    <li>250 g Mehl</li>
+    <li>125 g kalte Butter</li>
+    <li>100 g Zucker</li>
+    <li>1 Ei</li>
+    <li>1 Päckchen Vanillezucker</li>
+    <li>1 Prise Salz</li>
+    <li>Für die Glasur: 150 g Puderzucker und 2–3 EL Zitronensaft</li>
+    <li>Zum Verzieren: bunte Streusel</li>
+  </ul>
+
+  <h2>Zubereitung</h2>
+  <ol>
+    <li>Mehl, Zucker, Vanillezucker und Salz in einer Schüssel mischen.</li>
+    <li>Butter in Stückchen, Ei dazugeben und alles schnell zu einem glatten Teig kneten.</li>
+    <li>Teig in Folie wickeln und 30 Minuten in den Kühlschrank legen.</li>
+    <li>Ofen auf 180 °C (Ober-/Unterhitze) vorheizen.</li>
+    <li>Teig auf bemehlter Fläche ca. 3–4 mm dick ausrollen und Formen ausstechen.</li>
+    <li>Plätzchen auf ein Backblech mit Backpapier legen und 8–10 Minuten goldgelb backen.</li>
+    <li>Abkühlen lassen, mit Zitronenglasur bestreichen und mit Streuseln verzieren.</li>
+  </ol>
+
+
+  <p class="quelle">Quelle: Eigenes Rezept der Gruppe (klassische Mürbeteig-Grundrezeptur, selbst zusammengestellt und formuliert).<br>
+  Keine fremden Bilder, Videos oder Texte verwendet.</p>
+</main>
+<script>
+  var box = document.getElementById("schnee");
+  for (var i = 0; i < 40; i++) {
+    var f = document.createElement("span");
+    f.className = "flocke"; f.textContent = "❄";
+    f.style.left = Math.random()*100 + "%";
+    f.style.fontSize = (10 + Math.random()*18) + "px";
+    f.style.animationDuration = (6 + Math.random()*8) + "s";
+    f.style.animationDelay = (-Math.random()*10) + "s";
+    box.appendChild(f);
+  }
+</script>
+</body>
+</html>
